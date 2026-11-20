@@ -1,6 +1,11 @@
 package tn.esprit.eyabendahmen4cce2.Domain;
+import java.util.HashSet;
 import java.util.List;
 import java.util.ArrayList;
+
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
@@ -28,11 +33,11 @@ public class Vehicule {
     @Enumerated(value = EnumType.STRING)
      StatutVehicule statut;
      BigDecimal tarifJournalier;
-
+    @JsonBackReference
     @ManyToOne
     Agence agence;
     @ManyToMany
-    Set<Equipement> equipements;
+    Set<Equipement> equipements = new HashSet<>();
 
     @OneToMany(mappedBy = "vehicule")
     Set<Reservation> reservation;
