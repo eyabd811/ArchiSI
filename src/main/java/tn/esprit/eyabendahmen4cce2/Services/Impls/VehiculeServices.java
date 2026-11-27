@@ -3,7 +3,6 @@ package tn.esprit.eyabendahmen4cce2.Services.Impls;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.eyabendahmen4cce2.Domain.Agence;
 import tn.esprit.eyabendahmen4cce2.Domain.Equipement;
 import tn.esprit.eyabendahmen4cce2.Domain.Vehicule;
@@ -11,6 +10,8 @@ import tn.esprit.eyabendahmen4cce2.Repository.IAgenceRepository;
 import tn.esprit.eyabendahmen4cce2.Repository.IEquipementRepository;
 import tn.esprit.eyabendahmen4cce2.Repository.IVehiculeRepository;
 import tn.esprit.eyabendahmen4cce2.Services.IVehiculeServices;
+import tn.esprit.eyabendahmen4cce2.web.dto.VehiculeDTO;
+import tn.esprit.eyabendahmen4cce2.web.mapper.VehiculeMapper;
 
 import java.util.List;
 
@@ -21,6 +22,8 @@ public class VehiculeServices implements IVehiculeServices {
     private final IVehiculeRepository iVehiculeRepository;
     private final IAgenceRepository iAgenceRepository;
     private final IEquipementRepository iEquipementRepository;
+    private final VehiculeMapper vehiculeMapper;
+
 
     @Override
     public Vehicule addVehicule(Vehicule vehicule) {
@@ -30,7 +33,7 @@ public class VehiculeServices implements IVehiculeServices {
     @Override
     public Vehicule getVehicule(Long id) {
         return iVehiculeRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFoundException("vehicule not found"));
+                .orElseThrow(() -> new EntityNotFoundException("vehicle not found"));
     }
 
     @Override
@@ -53,27 +56,59 @@ public class VehiculeServices implements IVehiculeServices {
     public Vehicule assignToAgence(long idVehicule, long idAgence) {
         Vehicule vehicule = getVehicule(idVehicule);
         Agence agence = iAgenceRepository.findById(idAgence)
-                .orElseThrow(() -> new EntityNotFoundException("agence not found"));
+                .orElseThrow(() -> new EntityNotFoundException("agency not found"));
         // affectation
         vehicule.setAgence(agence);
         return iVehiculeRepository.save(vehicule);
     }
+
+
     @Override
     public Vehicule unassignToAgence(long idVehicule, long idAgence) {
         Vehicule vehicule = getVehicule(idVehicule);
         Agence agence = iAgenceRepository.findById(idAgence)
-                .orElseThrow(() -> new EntityNotFoundException("agence not found"));
+                .orElseThrow(() -> new EntityNotFoundException("agency not found"));
         // affectation
         vehicule.setAgence(null);
         return iVehiculeRepository.save(vehicule);
     }
 
     @Override
+    public Vehicule addVehiculeandAssigneToAgence(Vehicule vehicule, Long idAgence) {
+        Agence agence = iAgenceRepository.findById(idAgence).orElseThrow(()->new  EntityNotFoundException("ag not found"));
+        vehicule.setAgence(agence);
+        return iVehiculeRepository.save(vehicule);
+    }
+
+    @Override
+    public VehiculeDTO getVehiculeDTO(Long id) {
+        Vehicule vehicule=iVehiculeRepository.findById(id)
+                .orElseThrow(() -> new EntityNotFoundException("vehicleDto not found"));
+        return vehiculeMapper.toDto(vehicule);
+    }
+
+
+
+
+   /* @Override
+    public VehiculeDTO toDto(Vehicule vehicule) {
+        VehiculeDTO vehiculeDTO = new VehiculeDTO();
+        vehiculeDTO.setImmatriculation(vehicule.getImmatriculation());
+        vehiculeDTO.setMarque(vehicule.getMarque());
+        vehiculeDTO.setModele(vehicule.getModele());
+        vehiculeDTO.setTarif(vehicule.getTarifJournalier());
+        if (vehicule.getAgence()!= null){
+        vehiculeDTO.setNomAgence(vehicule.getAgence().getNom());}
+        return vehiculeDTO;
+    }*/
+
+
+    @Override
 
     public Vehicule assignToEquipments(long idVehicule, long idEquipement) {
         Vehicule vehicule = getVehicule(idVehicule);
         Equipement equipement = iEquipementRepository.findById(idEquipement)
-                .orElseThrow(() -> new EntityNotFoundException("equipement not found"));
+                .orElseThrow(() -> new EntityNotFoundException("equipment not found"));
         vehicule.getEquipements().add(equipement);
         return iVehiculeRepository.save(vehicule);
     }
@@ -81,7 +116,7 @@ public class VehiculeServices implements IVehiculeServices {
     public Vehicule unassignToEquipments(long idVehicule, long idEquipement) {
         Vehicule vehicule = getVehicule(idVehicule);
         Equipement equipement = iEquipementRepository.findById(idEquipement)
-                .orElseThrow(() -> new EntityNotFoundException("equipement not found"));
+                .orElseThrow(() -> new EntityNotFoundException("equipment not found"));
         vehicule.getEquipements().remove(equipement);
         return iVehiculeRepository.save(vehicule);
     }

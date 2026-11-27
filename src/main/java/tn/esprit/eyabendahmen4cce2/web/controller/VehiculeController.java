@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.eyabendahmen4cce2.Domain.Vehicule;
 import tn.esprit.eyabendahmen4cce2.Services.IVehiculeServices;
+import tn.esprit.eyabendahmen4cce2.web.dto.VehiculeDTO;
 
 import java.util.List;
 @Tag(name =  "VehiculeEya", description="Gestion : vehicule")
@@ -61,6 +62,15 @@ public class VehiculeController {
 
         return iVehiculeServices.unassignToEquipments(idVehicule, idEquipement);
     }
+@PostMapping("/addVehiculeandAssigneToAgence/{idAgence}")
+Vehicule addVehiculeandAssigneToAgence(@RequestBody Vehicule vehicule , @PathVariable Long idAgence)
+{
+    return iVehiculeServices.addVehiculeandAssigneToAgence(vehicule,idAgence);
+}
 
-
+@GetMapping("/getDto/{idVhicule}")
+    VehiculeDTO getVehiculeDTO(@PathVariable Long idVhicule)
+{
+    return iVehiculeServices.getVehiculeDTO(idVhicule);
+}
 }

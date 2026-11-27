@@ -1,4 +1,5 @@
 package tn.esprit.eyabendahmen4cce2.Domain;
+import java.lang.reflect.Type;
 import java.util.HashSet;
 import java.util.List;
 import java.util.ArrayList;
@@ -36,7 +37,7 @@ public class Vehicule {
     @JsonBackReference
     @ManyToOne
     Agence agence;
-    @ManyToMany
+    @ManyToMany(cascade = CascadeType.PERSIST)
     Set<Equipement> equipements = new HashSet<>();
 
     @OneToMany(mappedBy = "vehicule")
