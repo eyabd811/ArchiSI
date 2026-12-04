@@ -4,6 +4,7 @@ import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.eyabendahmen4cce2.Domain.Agence;
+import tn.esprit.eyabendahmen4cce2.Domain.CategorieVehicule;
 import tn.esprit.eyabendahmen4cce2.Domain.Equipement;
 import tn.esprit.eyabendahmen4cce2.Domain.Vehicule;
 import tn.esprit.eyabendahmen4cce2.Repository.IAgenceRepository;
@@ -13,6 +14,7 @@ import tn.esprit.eyabendahmen4cce2.Services.IVehiculeServices;
 import tn.esprit.eyabendahmen4cce2.web.dto.VehiculeDTO;
 import tn.esprit.eyabendahmen4cce2.web.mapper.VehiculeMapper;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @Service
@@ -86,6 +88,22 @@ public class VehiculeServices implements IVehiculeServices {
                 .orElseThrow(() -> new EntityNotFoundException("vehicleDto not found"));
         return vehiculeMapper.toDto(vehicule);
     }
+
+    @Override
+    public List<Vehicule> affricherVehiculeByCategorie(CategorieVehicule categorie) {
+        return iVehiculeRepository.findByCategorie(categorie);
+    }
+
+    @Override
+    public List<Vehicule> afficherCategorieAndTarifJournalierBetween(CategorieVehicule categorie, BigDecimal min, BigDecimal max) {
+        return iVehiculeRepository.findByCategorieAndTarifJournalierBetween(categorie, min, max);
+    }
+
+    @Override
+    public List<Vehicule> afficherlisteVehiculesReservation(String email) {
+        return iVehiculeRepository.listeVehiculesReservation(email);
+    }
+
 
 
 

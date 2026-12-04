@@ -4,10 +4,12 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.eyabendahmen4cce2.Domain.CategorieVehicule;
 import tn.esprit.eyabendahmen4cce2.Domain.Vehicule;
 import tn.esprit.eyabendahmen4cce2.Services.IVehiculeServices;
 import tn.esprit.eyabendahmen4cce2.web.dto.VehiculeDTO;
 
+import java.math.BigDecimal;
 import java.util.List;
 @Tag(name =  "VehiculeEya", description="Gestion : vehicule")
 @RestController
@@ -73,4 +75,18 @@ Vehicule addVehiculeandAssigneToAgence(@RequestBody Vehicule vehicule , @PathVar
 {
     return iVehiculeServices.getVehiculeDTO(idVhicule);
 }
+@GetMapping("/listervehiculesCategorie/{categorie}")
+    List<Vehicule>listervehicule(@PathVariable CategorieVehicule categorie){
+         return iVehiculeServices.affricherVehiculeByCategorie(categorie);
+    }
+    @GetMapping("/listervehiculesCategorieandtarif/{categorie}/{min}/{max}")
+    List<Vehicule>listervehicule(@PathVariable CategorieVehicule categorie , BigDecimal min , BigDecimal max){
+        return iVehiculeServices.afficherCategorieAndTarifJournalierBetween(categorie, min ,max);
+    }
+
+    @GetMapping("/vehicule/tarif/{email}")
+    List<Vehicule> VehiculesReservationemail(@PathVariable String email) {
+        return  iVehiculeServices.afficherlisteVehiculesReservation(email);
+    }
+
 }

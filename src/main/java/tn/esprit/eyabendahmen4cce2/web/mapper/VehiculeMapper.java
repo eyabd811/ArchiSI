@@ -13,4 +13,11 @@ public interface VehiculeMapper {
    @Mapping(source ="agence.nom",target ="nomAgence")
         VehiculeDTO toDto(Vehicule vehicule);
 
+   @Mapping(target = "immatriculation", ignore = true)
+   @Mapping(target = "marque",ignore = true)
+   @Mapping(target = "modele", ignore = true)
+   @Mapping(target = "tarifJournalier",source ="tarifJournalier")
+   @Mapping(target ="agence.nom",ignore = true)
+   Vehicule toEntity(VehiculeDTO dto);
+
 }

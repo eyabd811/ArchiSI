@@ -1,10 +1,12 @@
 package tn.esprit.eyabendahmen4cce2.Services;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import tn.esprit.eyabendahmen4cce2.Domain.CategorieVehicule;
 import tn.esprit.eyabendahmen4cce2.Domain.Vehicule;
 import tn.esprit.eyabendahmen4cce2.Repository.IAgenceRepository;
 import tn.esprit.eyabendahmen4cce2.web.dto.VehiculeDTO;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 public interface IVehiculeServices {
@@ -30,4 +32,8 @@ public interface IVehiculeServices {
    //signature
     //VehiculeDTO toDto(Vehicule vehicule);
     VehiculeDTO getVehiculeDTO(Long id);
+    List<Vehicule> affricherVehiculeByCategorie(CategorieVehicule categorie);
+    List<Vehicule> afficherCategorieAndTarifJournalierBetween(CategorieVehicule categorie, BigDecimal min , BigDecimal max );
+    List<Vehicule> afficherlisteVehiculesReservation(String email);
+
 }
