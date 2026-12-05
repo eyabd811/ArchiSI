@@ -1,12 +1,16 @@
 package tn.esprit.eyabendahmen4cce2.Services;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import tn.esprit.eyabendahmen4cce2.Domain.CategorieVehicule;
+import tn.esprit.eyabendahmen4cce2.Domain.StatutVehicule;
 import tn.esprit.eyabendahmen4cce2.Domain.Vehicule;
-import tn.esprit.eyabendahmen4cce2.Repository.IAgenceRepository;
+import tn.esprit.eyabendahmen4cce2.web.dto.NbVehiculesAgenceDTO;
 import tn.esprit.eyabendahmen4cce2.web.dto.VehiculeDTO;
+import tn.esprit.eyabendahmen4cce2.web.dto.VehiculeRequestDTO;
+import tn.esprit.eyabendahmen4cce2.web.dto.VehiculeResponseDTO;
+import tn.esprit.eyabendahmen4cce2.web.dto.VehiculeResumeDTO;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
 
 public interface IVehiculeServices {
@@ -35,5 +39,32 @@ public interface IVehiculeServices {
     List<Vehicule> affricherVehiculeByCategorie(CategorieVehicule categorie);
     List<Vehicule> afficherCategorieAndTarifJournalierBetween(CategorieVehicule categorie, BigDecimal min , BigDecimal max );
     List<Vehicule> afficherlisteVehiculesReservation(String email);
+    void alert ();
 
+    // Atelier DTO, Keywords & Jointures
+    VehiculeResponseDTO findById(Long id);
+    List<VehiculeResumeDTO> findAll();
+    VehiculeResponseDTO create(VehiculeRequestDTO dto);
+
+    // K1 - K10
+    List<VehiculeResumeDTO> findByMarque(String marque);
+    List<VehiculeResumeDTO> findByCategorieAndStatut(CategorieVehicule categorie, StatutVehicule statut);
+    List<VehiculeResumeDTO> findByTarifBetween(BigDecimal min, BigDecimal max);
+    List<VehiculeResumeDTO> findByModeleContaining(String motCle);
+    List<VehiculeResumeDTO> findByCategories(List<CategorieVehicule> categories);
+    boolean existsByImmatriculation(String immatriculation);
+    long countByStatut(StatutVehicule statut);
+    List<VehiculeResumeDTO> findTop3MoinsChers();
+    List<VehiculeResumeDTO> findByAgenceId(Long agenceId);
+    List<VehiculeResumeDTO> findSansAgence();
+
+    // J1 - J8
+    List<VehiculeResumeDTO> findByVilleAgence(String ville);
+    List<VehiculeResumeDTO> findByEquipement(String libelle);
+    List<VehiculeResumeDTO> findAvecAuMoinsNEquipements(long n);
+    List<VehiculeResumeDTO> findReservesParClient(Long clientId);
+    List<VehiculeResumeDTO> findJamaisReserves();
+    List<VehiculeResumeDTO> findEnMaintenanceLe(LocalDate date);
+    VehiculeResponseDTO findByIdAvecEquipements(Long id);
+    List<NbVehiculesAgenceDTO> compterParAgence();
 }

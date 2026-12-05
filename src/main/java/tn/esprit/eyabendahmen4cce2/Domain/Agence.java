@@ -25,10 +25,19 @@ public class Agence {
     String adresse;
     String telephone;
     @JsonManagedReference
+    @ToString.Exclude
     @OneToMany(mappedBy = "agence")
     Set<Vehicule> vehicules;
+    @ToString.Exclude
     @OneToMany(mappedBy = "agence")
     Set<Employe> employe;
 
+    public void addVehicule(Vehicule vehicule) {
+        if (this.vehicules == null) {
+            this.vehicules = new java.util.HashSet<>();
+        }
+        this.vehicules.add(vehicule);
+        vehicule.setAgence(this);
+    }
 
 }

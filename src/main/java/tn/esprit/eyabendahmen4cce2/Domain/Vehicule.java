@@ -35,13 +35,21 @@ public class Vehicule {
      StatutVehicule statut;
      BigDecimal tarifJournalier;
     @JsonBackReference
+    @ToString.Exclude
     @ManyToOne
     Agence agence;
+    @Builder.Default
+    @ToString.Exclude
     @ManyToMany(cascade = CascadeType.PERSIST)
     Set<Equipement> equipements = new HashSet<>();
 
+    @ToString.Exclude
     @OneToMany(mappedBy = "vehicule")
-    Set<Reservation> reservation;
+    Set<Reservation> reservations;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy = "vehicule")
+    Set<Maintenance> maintenances;
 
 
 }
