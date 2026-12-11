@@ -116,7 +116,7 @@ public class VehiculeServices implements IVehiculeServices {
     public List<Vehicule> afficherlisteVehiculesReservation(String email) {
         return iVehiculeRepository.listeVehiculesReservation(email);
     }
-    @Scheduled (cron = "0 0 8 2 * MON ")
+    @Scheduled (fixedRate = 60000)
     @Override
     public void alert() {
         log.info("ALERT");
